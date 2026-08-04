@@ -2,6 +2,8 @@
 
 A transparent pre-publish Facebook score and outcome-range API trained on 500 licensed public aggregate observations. It returns reach and interaction intervals, confidence, evidence, and the exact cohort fallback rather than presenting an exact view count as fact.
 
+**Live:** https://content-performance-forecaster.vercel.app
+
 ## Run
 
 ```bash
