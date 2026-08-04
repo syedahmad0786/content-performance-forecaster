@@ -5,7 +5,6 @@ from typing import Literal
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
-from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from predictor import FORMATS, Forecaster
@@ -49,9 +48,18 @@ async def forecast(payload: ForecastRequest):
 
 
 PUBLIC = Path(__file__).with_name("public")
-app.mount("/assets", StaticFiles(directory=PUBLIC), name="assets")
 
 
 @app.get("/", include_in_schema=False)
 async def index():
     return FileResponse(PUBLIC / "index.html")
+
+
+@app.get("/styles.css", include_in_schema=False)
+async def styles():
+    return FileResponse(PUBLIC / "styles.css", media_type="text/css")
+
+
+@app.get("/app.js", include_in_schema=False)
+async def script():
+    return FileResponse(PUBLIC / "app.js", media_type="text/javascript")
