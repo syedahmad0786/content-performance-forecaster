@@ -6,3 +6,5 @@ data/facebook-metrics.zip
 data/owned/
 .env*
 *.log
+
+.vercel
