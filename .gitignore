@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.vercel/
+data/facebook-metrics.zip
+data/owned/
+.env*
+*.log

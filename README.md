@@ -1,0 +1,18 @@
+# Content Performance Forecaster
+
+A transparent pre-publish Facebook score and outcome-range API trained on 500 licensed public aggregate observations. It returns reach and interaction intervals, confidence, evidence, and the exact cohort fallback rather than presenting an exact view count as fact.
+
+## Run
+
+```bash
+python train.py
+uv sync
+uv run uvicorn app:app --reload
+uv run pytest
+```
+
+Open `http://127.0.0.1:8000`. The live model is intentionally a **historical global Facebook baseline**, not a Florida-local predictor.
+
+## ChiroCandy path
+
+Export aggregate, non-PHI post/ad outcomes to the contract in [data/OWNED-DATA-CONTRACT.md](data/OWNED-DATA-CONTRACT.md). Keep the file private, train a challenger, verify time-split error and interval coverage, then promote the versioned model only if it beats the champion. See [SYSTEM-GUIDE.md](SYSTEM-GUIDE.md).

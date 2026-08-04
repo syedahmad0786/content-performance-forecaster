@@ -1,0 +1,12 @@
+flowchart LR
+  D["Licensed public aggregates"] --> T["Versioned training job"]
+  O["Private ChiroCandy aggregates"] --> P["PHI and schema gate"]
+  P --> T
+  T --> V["Time-split validation"]
+  V --> G{"Human promotion gate"}
+  G -->|approve| M["Versioned model artifact"]
+  M --> A["FastAPI forecast API"]
+  U["Pre-publish campaign facts"] --> A
+  A --> R["Score + ranges + confidence"]
+  R --> B["Actual outcome monitor"]
+  B --> O
