@@ -28,3 +28,13 @@ Patient/customer names, emails, phone numbers, addresses, date of birth, medical
 - A slice is suppressed whenever its count is below 20.
 
 These are pilot safety gates, not a guarantee of statistical sufficiency. Validation error and coverage decide promotion.
+
+## First local challenger
+
+For the current reach/interactions model, map the approved aggregate export to `OWNED-TRAINING-TEMPLATE.csv` and run:
+
+```bash
+python train.py --input data/owned/chirocandy-aggregate.csv --output model/chirocandy-challenger.json
+```
+
+The trainer rejects unknown columns and requires at least 100 valid rows. Keep the owned file and challenger artifact private. The public repository contains only the header template.

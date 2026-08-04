@@ -70,25 +70,34 @@ def _predict_log(coefficients: list[float], row: dict[str, Any]) -> float:
 
 def load_rows(path: Path) -> list[dict[str, Any]]:
     with path.open(encoding="utf-8-sig", newline="") as handle:
-        reader = csv.DictReader(handle, delimiter=";")
+        sample = handle.read(4096)
+        handle.seek(0)
+        delimiter = ";" if sample.partition("\n")[0].count(";") > sample.partition("\n")[0].count(",") else ","
+        reader = csv.DictReader(handle, delimiter=delimiter)
+        public_source = "Page total likes" in (reader.fieldnames or [])
+        owned_required = {"followers", "format", "category", "month", "weekday", "hour", "paid", "reach", "interactions"}
+        owned_allowed = owned_required | {"content_id", "platform", "state", "published_at"}
+        if not public_source:
+            fields = set(reader.fieldnames or [])
+            if not owned_required.issubset(fields) or fields - owned_allowed:
+                raise ValueError(f"Owned CSV must use only the aggregate training contract; invalid fields={sorted(fields - owned_allowed)}")
         rows = []
         for raw in reader:
             try:
+                source = raw if not public_source else {
+                    "followers": raw["Page total likes"], "format": raw["Type"], "category": raw["Category"],
+                    "month": raw["Post Month"], "weekday": raw["Post Weekday"], "hour": raw["Post Hour"],
+                    "paid": raw["Paid"], "reach": raw["Lifetime Post Total Reach"], "interactions": raw["Total Interactions"],
+                }
                 rows.append({
-                    "followers": float(raw["Page total likes"]),
-                    "format": raw["Type"],
-                    "category": int(raw["Category"]),
-                    "month": int(raw["Post Month"]),
-                    "weekday": int(raw["Post Weekday"]),
-                    "hour": int(raw["Post Hour"]),
-                    "paid": int(float(raw["Paid"] or 0)),
-                    "reach": float(raw["Lifetime Post Total Reach"]),
-                    "interactions": float(raw["Total Interactions"]),
+                    "followers": float(source["followers"]), "format": source["format"], "category": int(source["category"]),
+                    "month": int(source["month"]), "weekday": int(source["weekday"]), "hour": int(source["hour"]),
+                    "paid": int(float(source["paid"] or 0)), "reach": float(source["reach"]), "interactions": float(source["interactions"]),
                 })
             except (TypeError, ValueError):
                 continue
     if len(rows) < 100:
-        raise ValueError("At least 100 valid aggregate observations are required")
+        raise ValueError("At least 100 valid aggregate observations are required for training")
     return rows
 
 
