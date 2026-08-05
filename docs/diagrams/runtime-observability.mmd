@@ -1,0 +1,18 @@
+flowchart LR
+  C["CC BY 4.0 source data"] --> T["Deterministic train job"]
+  T --> H["100 row holdout"]
+  H --> M["MAE and interval coverage"]
+  M --> G{"Human model promotion"}
+  G --> A["Versioned JSON artifact"]
+  A --> V["Vercel FastAPI function"]
+  U["Forecast request"] --> V
+  V --> R["Forecast, evidence, warning, sensitivity"]
+  V --> J["Structured JSON logs"]
+  J --> L["Vercel runtime monitor"]
+  CI["GitHub Actions tests"] --> V
+  classDef train fill:#182126,stroke:#9FFFD0,color:#EDF0E9
+  classDef proof fill:#9FFFD0,stroke:#11171B,color:#11171B
+  classDef gate fill:#502C52,stroke:#EDF0E9,color:#EDF0E9
+  class C,T,H,A,U,J,L,CI train
+  class M,V,R proof
+  class G gate

@@ -1,0 +1,18 @@
+flowchart TB
+  I["Audience, format, category, schedule, paid"] --> V["Schema validation"]
+  V --> F["Feature encoder"]
+  F --> M["Ridge models: reach and interactions"]
+  M --> C["Cohort fallback"]
+  C --> P["Prediction interval"]
+  P --> S["Evidence score"]
+  S --> X["Sensitivity alternatives"]
+  X --> H{"Human interpretation"}
+  H -->|use cautiously| O["Pre publish planning"]
+  H -->|needs local proof| D["Collect owned aggregate outcomes"]
+  D --> R["Train challenger, never silent learning"]
+  classDef input fill:#182126,stroke:#9FFFD0,color:#EDF0E9
+  classDef model fill:#9FFFD0,stroke:#11171B,color:#11171B
+  classDef gate fill:#502C52,stroke:#EDF0E9,color:#EDF0E9
+  class I,V,D,R input
+  class F,M,C,P,S,X,O model
+  class H gate

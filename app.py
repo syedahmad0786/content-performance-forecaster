@@ -1,9 +1,13 @@
 from __future__ import annotations
 
+import json
+import logging
+import time
+import uuid
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
@@ -25,6 +29,22 @@ class ForecastRequest(BaseModel):
 
 app = FastAPI(title="Content Performance Forecaster API", version="1.0.0")
 MODEL = Forecaster.load(Path(__file__).with_name("model") / "public-facebook-v1.json")
+LOGGER = logging.getLogger("portfolio.observability")
+LOGGER.setLevel(logging.INFO)
+
+
+@app.middleware("http")
+async def observability(request: Request, call_next):
+    trace_id = request.headers.get("X-Trace-ID") or uuid.uuid4().hex
+    started = time.perf_counter()
+    try:
+        response = await call_next(request)
+    except Exception as exc:
+        LOGGER.exception(json.dumps({"event": "http_error", "service": "content-performance-forecaster", "trace_id": trace_id, "route": request.url.path, "method": request.method, "duration_ms": round((time.perf_counter() - started) * 1000, 1), "error_type": type(exc).__name__}))
+        raise
+    response.headers.update({"X-Trace-ID": trace_id, "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "strict-origin-when-cross-origin"})
+    LOGGER.info(json.dumps({"event": "http_request", "service": "content-performance-forecaster", "trace_id": trace_id, "route": request.url.path, "method": request.method, "status": response.status_code, "duration_ms": round((time.perf_counter() - started) * 1000, 1)}))
+    return response
 
 
 @app.get("/api/v1/health")

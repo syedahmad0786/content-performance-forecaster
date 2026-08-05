@@ -154,6 +154,21 @@ class Forecaster:
         percentiles = self.artifact["engagement_rate_percentiles"]
         score = 35 if expected_rate < percentiles["p25"] else 55 if expected_rate < percentiles["p50"] else 72 if expected_rate < percentiles["p75"] else 86
         requested = f"{country.upper()}{'-' + state.upper() if state else ''}/facebook/{row['format'].lower()}"
+        alternatives = {
+            "format": "Video" if row["format"] != "Video" else "Photo",
+            "paid": 0 if int(row["paid"]) else 1,
+            "hour": (int(row["hour"]) + 4) % 24,
+            "weekday": int(row["weekday"]) % 7 + 1,
+            "month": int(row["month"]) % 12 + 1,
+            "category": int(row["category"]) % 3 + 1,
+            "followers": round(float(row["followers"]) * 1.25),
+        }
+        sensitivity = []
+        for field, comparison in alternatives.items():
+            changed = {**row, field: comparison}
+            expected = _forecast_values(self.artifact["models"], changed)["interactions"]["expected"]
+            delta = expected - values["interactions"]["expected"]
+            sensitivity.append({"field": field, "comparison": comparison, "expected_interactions": expected, "delta_interactions": delta, "direction": "up" if delta > 0 else "down" if delta < 0 else "flat"})
         return {
             "score": score,
             "forecast": values,
@@ -163,5 +178,6 @@ class Forecaster:
             "fallback_depth": 3,
             "model_scope": self.artifact["scope"],
             "evidence": {"source": self.artifact["source"], "training_rows": self.artifact["training_rows"], "holdout_mae": self.artifact["holdout_interactions_mae"], "interval_coverage": self.artifact["holdout_interval_coverage"]},
-            "warning": "This range is a historical public baseline, not a promise or a Florida-local estimate. Add owned aggregate outcomes before campaign decisions.",
+            "input_sensitivity": sorted(sensitivity, key=lambda item: abs(item["delta_interactions"]), reverse=True),
+            "warning": f"This range is a historical public baseline, not a promise or a {state.upper() + '-local' if state else 'geography-specific'} estimate. Add owned aggregate outcomes before campaign decisions.",
         }
