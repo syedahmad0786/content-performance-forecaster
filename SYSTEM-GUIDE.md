@@ -2,7 +2,7 @@
 
 ## What the system does
 
-Before publication, the API converts known campaign facts—audience size, format, content category, schedule, and paid status—into a score and calibrated outcome ranges. After publication, aggregate actuals can become private training observations for a challenger model.
+Before publication, the API converts known campaign facts - audience size, format, content category, schedule, and paid status - into a score and calibrated outcome ranges. After publication, aggregate actuals can become private training observations for a challenger model.
 
 ## Why this approach
 

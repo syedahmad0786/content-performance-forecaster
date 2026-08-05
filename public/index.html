@@ -9,11 +9,11 @@
 </head>
 <body>
   <main>
-    <nav><span>AiXCEL / Creator Intelligence</span><span class="pill">PUBLIC BASELINE · V1</span></nav>
+    <nav><a class="dual-brand" href="/" aria-label="Ahmad Bukhari and AiXCEL Solutions"><span class="brand-unit"><img src="/assets/ahmad-ab-axis.svg" alt=""><b>Ahmad Bukhari</b><small>Agentic AI &amp; LLM Systems Specialist</small></span><span class="brand-divider"></span><span class="brand-unit aixcel"><img src="/assets/aixcel-node-mark.svg" alt=""><b>AiXCEL Solutions</b><small>Creator intelligence systems</small></span></a><span class="pill">PUBLIC BASELINE · V1</span></nav>
     <header>
       <p class="eyebrow">Forecast before you publish</p>
       <h1>Creative instinct.<br><span>Measured risk.</span></h1>
-      <p>Score a Facebook post against a reproducible historical baseline. You get ranges, confidence, and the exact cohort fallback—never a manufactured promise.</p>
+      <p>Score a Facebook post against a reproducible historical baseline. You get ranges, confidence, and the exact cohort fallback - never a manufactured promise.</p>
     </header>
 
     <section class="workspace">
@@ -23,9 +23,8 @@
         <div class="field"><label for="format">Format</label><select id="format" name="format"><option>Video</option><option>Photo</option><option>Status</option><option>Link</option></select></div>
         <div class="field"><label for="category">Content category</label><select id="category" name="category"><option value="1">Action</option><option value="2" selected>Product</option><option value="3">Inspiration</option></select></div>
         <div class="field"><label for="month">Month</label><input id="month" name="month" type="number" min="1" max="12" value="8" required></div>
-        <div class="field"><label for="weekday">Weekday (1–7)</label><input id="weekday" name="weekday" type="number" min="1" max="7" value="3" required></div>
+        <div class="field"><label for="weekday">Weekday (1-7)</label><input id="weekday" name="weekday" type="number" min="1" max="7" value="3" required></div>
         <div class="field"><label for="hour">Publish hour</label><input id="hour" name="hour" type="number" min="0" max="23" value="14" required></div>
-        <div class="field"><label for="state">US state</label><input id="state" name="state" maxlength="2" value="FL" required></div>
         <label class="check"><input name="paid" type="checkbox"> Paid distribution</label>
         <button type="submit">Generate evidence range <span>↗</span></button>
         <p id="status" role="status">No credentials or content files are uploaded.</p>
@@ -33,18 +32,54 @@
 
       <article id="result" class="result" hidden>
         <p class="eyebrow">Pre-publish score</p>
-        <div class="score"><span id="score">—</span><small>/100</small></div>
+        <div class="score"><span id="score"> - </span><small>/100</small></div>
         <div class="metrics">
-          <div><small>EXPECTED REACH</small><strong id="reach">—</strong><span id="reach-range">—</span></div>
-          <div><small>EXPECTED INTERACTIONS</small><strong id="interactions">—</strong><span id="interaction-range">—</span></div>
+          <div><small>EXPECTED REACH</small><strong id="reach"> - </strong><span id="reach-range"> - </span></div>
+          <div><small>EXPECTED INTERACTIONS</small><strong id="interactions"> - </strong><span id="interaction-range"> - </span></div>
         </div>
-        <div class="confidence"><span>Confidence</span><strong id="confidence">—</strong></div>
+        <div class="confidence"><span>Confidence</span><strong id="confidence"> - </strong></div>
         <p id="cohort"></p>
         <p id="warning" class="warning"></p>
+        <div class="drivers"><small>INPUT SENSITIVITY</small><div id="drivers"></div></div>
       </article>
     </section>
 
-    <footer><span>Transparent ridge model · 400 training observations · 100 holdout observations</span><a href="/docs">OpenAPI at /docs →</a></footer>
+    <section class="case-study" id="case-study">
+      <div class="case-kicker"><span>Technical case study 05</span><b>Published by Ahmad Bukhari. Built and verified by AiXCEL Solutions.</b></div>
+      <div class="case-lead"><div><p class="eyebrow">Scenario brief</p><h2>Forecast ranges that expose what the data cannot know.</h2></div><p>Designed as a pre-publish planning baseline for creator and performance marketing teams. It learns from 500 licensed historical Facebook posts, changes forecasts when real inputs change, and shows the cohort fallback and uncertainty. It is not Florida-specific, not a current platform benchmark, and not a promise of views.</p></div>
+      <div class="model-card"><article><strong>500</strong><span>licensed observations</span></article><article><strong>400</strong><span>sequential training rows</span></article><article><strong>100</strong><span>holdout rows</span></article><article><strong>101.44</strong><span>interaction holdout MAE</span></article><article><strong>0.80</strong><span>stored interval coverage</span></article></div>
+      <div class="forecast-story">
+        <article><span>Problem</span><h3>A state selector implied evidence that did not exist.</h3><p>The UCI source contains no Florida field. The geographic control was removed instead of allowing a convincing but false local forecast.</p></article>
+        <article><span>Model</span><h3>Two regularized regressions serve a versioned artifact.</h3><p>Reach and interaction targets use log-space ridge models. Coefficients, residual intervals, data counts, holdout error, and coverage are stored in JSON.</p></article>
+        <article><span>Explanation</span><h3>Counterfactual drivers prove that controls affect the answer.</h3><p>Format, paid status, hour, weekday, month, category, and follower alternatives are evaluated and ranked by the change in expected interactions.</p></article>
+      </div>
+      <div class="architecture">
+        <div class="section-head"><p class="eyebrow">Architecture and infrastructure</p><h2>Training is gated. Serving is static. Learning is never silent.</h2></div>
+        <figure><img src="/assets/diagrams/system-context.svg" alt="Content Performance Forecaster system context"><figcaption><b>System context</b><span>Licensed data, reviewed model artifact, public forecasts, input sensitivity, and future owned-data gate.</span></figcaption></figure>
+        <figure><img src="/assets/diagrams/agent-collaboration.svg" alt="Content Performance Forecaster decision flow"><figcaption><b>Forecast decision flow</b><span>Validation, encoding, model, cohort fallback, interval, sensitivity, and human interpretation.</span></figcaption></figure>
+        <figure><img src="/assets/diagrams/runtime-observability.svg" alt="Content Performance Forecaster training and deployment"><figcaption><b>Training and release</b><span>CC BY source, deterministic job, holdout metrics, promotion gate, Vercel runtime, and logs.</span></figcaption></figure>
+      </div>
+      <div class="decision-block">
+        <div><p class="eyebrow">Technical decisions</p><h2>The correct model is smaller than an LLM.</h2></div>
+        <div class="decision-list">
+          <article><b>Ridge regression over LLM fine-tuning</b><p>The outputs are numeric and the dataset is small. A transparent statistical model is cheaper, reproducible, and measurable.</p></article>
+          <article><b>Static artifact over online learning</b><p>Public traffic is unlabelled and untrusted. The serving function cannot silently change the champion model.</p></article>
+          <article><b>Sequential holdout over all-data training</b><p>One hundred rows remain outside training so error and interval coverage can be published.</p></article>
+          <article><b>Ranges over exact view promises</b><p>Public historical data supports uncertainty bands, not precise future counts.</p></article>
+          <article><b>Input sensitivity over generic explanations</b><p>A reviewer sees the numeric delta caused by alternative inputs.</p></article>
+          <article><b>Vercel over GPU or Kubernetes</b><p>A small JSON model needs neither GPU inference nor cluster orchestration.</p></article>
+        </div>
+      </div>
+      <div class="ops-grid">
+        <article><p class="eyebrow">Evaluation</p><h3>Model and product checks</h3><ul><li>Versioned artifact integrity</li><li>Holdout MAE and interval coverage</li><li>Format and followers change forecasts</li><li>Unexpected training fields are rejected</li><li>At least 100 owned rows required</li></ul></article>
+        <article><p class="eyebrow">Observability now</p><h3>Serving and evidence signals</h3><ul><li>X-Trace-ID and structured JSON logs</li><li>Model version, cohort, evidence, and warning</li><li>Input-sensitivity deltas</li><li>Vercel runtime logs and GitHub Actions</li><li>Browser and Postman contract checks</li></ul></article>
+        <article><p class="eyebrow">Owned-data path</p><h3>Private challenger before promotion</h3><ul><li>Aggregate non-PHI outcome contract</li><li>Time-based holdout and drift review</li><li>Champion versus challenger comparison</li><li>OpenTelemetry and Sentry after pilot approval</li><li>Named human model-promotion decision</li></ul></article>
+      </div>
+      <div class="trace-tags"><b>Trace tags</b><code>service</code><code>environment</code><code>trace_id</code><code>model_version</code><code>requested_cohort</code><code>resolved_cohort</code><code>latency_ms</code><code>confidence</code><code>interval_coverage</code><code>error_type</code></div>
+      <div class="source-note"><b>Data source</b><p>UCI Facebook Metrics, Moro, Rita, and Vala, 2016, licensed CC BY 4.0. The data represents 500 posts from one historical Facebook page.</p><a href="https://archive.ics.uci.edu/dataset/368/facebook+metrics">Inspect source ↗</a></div>
+      <div class="case-actions"><a href="https://github.com/syedahmad0786/content-performance-forecaster">Inspect repository ↗</a><a href="/docs">Open API contracts ↗</a></div>
+    </section>
+    <footer><span>Published by Ahmad Bukhari. Built and verified by AiXCEL Solutions.</span><a href="/docs">OpenAPI at /docs →</a></footer>
   </main>
   <script src="/app.js" defer></script>
 </body>

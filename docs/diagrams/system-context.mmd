@@ -1,0 +1,18 @@
+flowchart LR
+  D["UCI Facebook Metrics, 500 posts"] --> T["Versioned ridge training"]
+  T --> A["Static reviewed model artifact"]
+  U["Pre publish facts"] --> F["FastAPI forecast endpoint"]
+  A --> F
+  F --> R["Reach and interaction ranges"]
+  F --> S["Input sensitivity drivers"]
+  R --> H["Human campaign decision"]
+  S --> H
+  O["Future owned aggregate outcomes"] --> G{"Privacy and promotion gate"}
+  G -->|approved challenger| T
+  F --> J["Trace ID and JSON logs"]
+  classDef data fill:#182126,stroke:#9FFFD0,color:#EDF0E9
+  classDef model fill:#9FFFD0,stroke:#11171B,color:#11171B
+  classDef gate fill:#502C52,stroke:#EDF0E9,color:#EDF0E9
+  class D,U,O,J data
+  class T,A,F,R,S model
+  class H,G gate
