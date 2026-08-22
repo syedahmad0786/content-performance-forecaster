@@ -4,7 +4,7 @@
 
 This is a live public statistical baseline trained on the UCI Facebook Metrics dataset under CC BY 4.0. It is not Florida-specific, chiropractic-specific, an LLM fine-tune, or a promise of future views.
 
-Live system: https://content-performance-forecaster.vercel.app
+Live system: https://content-forecast.aixcelsolutions.com
 
 Repository: https://github.com/syedahmad0786/content-performance-forecaster
 
